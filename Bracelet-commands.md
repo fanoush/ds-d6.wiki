@@ -1,6 +1,6 @@
-The android app for this bracelet is [com.mpow.base.framework android app](https://www.google.cz/search?q=com.mpow.base.framework+apk)
+The android app for this bracelet is [com.mpow.base.framework](https://www.google.cz/search?q=com.mpow.base.framework+apk)
 
-Supported functions for specific bracelets are defined inside apk in files assets/DSEBLE*.json. The structures are somewhat redundant with same bracelet defined in multiple files, DS-D6 is defined e.g. in DSBLEBandD.json
+Supported functions for specific bracelets are defined inside apk in files assets/DSEBLE...json. The structures are somewhat redundant with same bracelet defined in multiple files, DS-D6 is defined e.g. in DSBLEBandD.json as:
 
 >     "DS-D6": {
 >       "protocolName": "Band_521",
