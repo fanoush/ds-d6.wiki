@@ -29,8 +29,8 @@
 - spi driver - OLED?
 - uart - hopefully on USB data pins?
 
+Register dump over SWD when rebooted to DFU bootloader (serial enabled!) and later also app (no serial but i2c enabled)
 ```
-
 0x40002500:	0x00000004	0x00000000	0xffffffff	0x00000017
 0x40002510:	0xffffffff	0x00000016	0x00000000	0x00000000
 0x40002524:	0x009d5000
