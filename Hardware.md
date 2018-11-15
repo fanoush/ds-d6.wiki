@@ -48,7 +48,7 @@ x40023510:	0xffffffff
 0x40023524:	0x80000000
 0x40023554:	0x00000000
 
-TWI2 scl 13 sda 14  speed 400kbps
+TWI1 scl 13 sda 14  speed 400kbps
 0x40004500:	0x00000005
 0x40004508:	0x0000000d
 0x4000450c:	0x0000000e
@@ -65,5 +65,6 @@ GPIO
 0x50000510:	0x40e16004 display on
 0x50000510:	0x40e16004
 
-
+charging pin 2 goes high when power is attached to usb
+touch button pin 30 goes low when touched
 ```
