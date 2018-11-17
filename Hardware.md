@@ -92,6 +92,14 @@ after using also hr sensor
 0x50000504:	0x34806190 00110100100000000110000110010000 OUT
 0x50000510:	0x40e17984 01000000111000010111100110000100 IN (charging, display off)
 0x50000514:	0x36800070 00110110100000000000000001110000 DIR (1=output,0=input)
-charging pin 2 goes high when power is attached to usb
-touch button pin 30 goes low when touched
+
+inputs:
+pin 2 goes high when power is attached to usb
+pin 30 touch button, goes low when touched
+outputs:
+pin 4 when display is on and set to 0 display goes off (RST?)
+pin 25 motor
+pin 26 enable HR sensor
+pin 28 ?
+pin 29 ?
 ```
