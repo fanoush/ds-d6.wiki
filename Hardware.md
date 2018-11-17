@@ -1,3 +1,11 @@
+### Summary
+- 128x32 SSD1306 OLED - SPI2 SCK 6 MOSI 5 RST 4 DC 28 CS 29
+- PAH8001 HR sensor - TWI0 SCL 7 SDA 8 speed 400kbps, enable pin 26, I2C address 0x6b
+- KX022(?) accelerometer - TWI1 scl 13 sda 14 speed 400kbps, I2C adress 0x1f
+- motor - pin 25
+- touch button - pin 30, goes low when touched
+- charging power detect - pin 2
+
 ### Firmware source code strings
 
 ```
@@ -76,7 +84,7 @@ TWI1 scl 13 sda 14  speed 400kbps
 0x40003508:	0x00000007
 0x4000450c:	0x00000008
 0x40003524:	0x06680000
-TWI0 scl 7 sda 8 speed 400
+TWI0 scl 7 sda 8 speed 400kbps
 ```
 
 GPIO
