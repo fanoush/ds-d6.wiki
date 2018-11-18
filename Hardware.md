@@ -1,4 +1,5 @@
 ### Summary
+This is summary of findings below so you don't need to read the rest.
 - 128x32 SSD1306 OLED - SPI2 SCK 6 MOSI 5 RST 4 DC 28 CS 29
 - PAH8001 HR sensor - TWI0 SCL 7 SDA 8 speed 400kbps, enable pin 26, I2C address 0x6b
 - KX022(?) accelerometer - TWI1 scl 13 sda 14 speed 400kbps, I2C adress 0x1f
@@ -19,19 +20,14 @@ strings dsd6-flash.bin | grep -i '\.c' | sort | uniq
 ..\source\HeartRate\HeartRate_PAH8001.c
 ..\source\src\ds_clock.c
 ..\source\src\ds_hisdata.c
-..\source\src\ds_hisdata.c
 ..\source\src\ds_power.c
-..\source\src\ds_spi_master.c
 ..\source\src\ds_spi_master.c
 ..\source\src\ds_wdt.c
 ..\source\src\gclock.c
 ..\source\src\i2cdriver.c
 ..\source\src\KeyEventHandler.c
-..\source\src\KeyEventHandler.c
 ..\source\src\kx_gsensor.c
 ..\source\src\main.c
-..\source\src\main.c
-..\source\src\MainUI.c
 ..\source\src\MainUI.c
 ..\source\src\MotorEventHandler.c
 ..\source\src\uartdriver.c
@@ -45,7 +41,7 @@ strings dsd6-flash.bin | grep -i '\.c' | sort | uniq
 
 ### Register dumps
 
-Register dumps made over SWD when rebooted to DFU bootloader (serial enabled!) and later also app (no serial but i2c enabled)
+Register dumps made over SWD when rebooted to DFU bootloader (serial enabled!) and later also main app (no serial but rest of HW)
 
 UART https://infocenter.nordicsemi.com/topic/com.nordic.infocenter.nrf52832.ps.v1.1/uart.html?cp=2_1_0_49_9#topic
 
