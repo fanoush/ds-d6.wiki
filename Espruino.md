@@ -2,7 +2,7 @@ Espruino is javascript for microcontrollers. It can be easier to try stuff inter
 
 I started with boards/MDBT42Q.py and changed serial console pins to D22 RX and D23 TX.
 
-I currently have Espruino working with console over serial or bluetooth so it is ready for probing I2C and SPI.
+I currently have Espruino working with console over serial or bluetooth so it is ready for probing I2C and SPI. I also have OLED display working with modified SSD1306 module. Details about the progress [here](http://forum.espruino.com/conversations/280747/?offset=75#14494545) 
 
 my current board config diff from MDBT42Q.py
 ```
