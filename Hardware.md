@@ -1,7 +1,7 @@
 ### Summary
-This is summary of findings below so you don't need to read the rest.
-- 128x32 SSD1306 OLED - SPI2 SCK 6 MOSI 5 RST 4 DC 28 CS 29
-- PAH8001 HR sensor - TWI0 SCL 7 SDA 8 speed 400kbps, enable pin 26, I2C address 0x6b
+This is tl;dr summary of findings below, you don't need to read the rest.
+- 128x32 SSD1306 OLED - SPI2 SCK 6 MOSI 5 RST 4 DC 28 CS 29, has 128x64 memory so needs 0xDA, 0x12 init unlike other 128x32 ones
+- PAH8001 HR sensor - TWI0 SCL 7 SDA 8 speed 400kbps, I2C address 0x6b, enable pin 26, i2c bus read hangs if not enabled
 - KX022(?) accelerometer - TWI1 scl 13 sda 14 speed 400kbps, I2C adress 0x1f
 - USB plug data pins 22,23 - configured in DFU bootloader as UART RX(22) TX(23) baud rate 38400
 - motor - pin 25
