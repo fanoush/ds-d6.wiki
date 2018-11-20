@@ -6,7 +6,8 @@ This is tl;dr summary of findings below, you don't need to read the rest.
 - USB plug data pins 22,23 - configured in DFU bootloader as UART RX(22) TX(23) baud rate 38400
 - motor - pin 25
 - touch button - pin 30, goes low when touched
-- charging power detect - pin 2
+- charging power detect - pin 2 as digital or as analog USB power voltage reference (when charging with 5V remember vmul=5/analogRead(D2))
+- pin 3 - battery voltage analog (vmul*analogRead(D3))
 
 ### Firmware source code strings
 
