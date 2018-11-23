@@ -2,7 +2,7 @@
 This is tl;dr summary of findings below, you don't need to read the rest.
 - 128x32 SSD1306 OLED - SPI2 SCK 6 MOSI 5 RST 4 DC 28 CS 29, has 128x64 memory so needs 0xDA, 0x12 init unlike other 128x32 ones
 - PAH8001 HR sensor - TWI0 SCL 7 SDA 8 speed 400kbps, I2C address 0x6b, enable pin 26, i2c bus read hangs if not enabled
-- KX022(?) accelerometer - TWI1 scl 13 sda 14 speed 400kbps, I2C adress 0x1f
+- KX023 accelerometer - TWI1 scl 13 sda 14 speed 400kbps, I2C adress 0x1f (whoami register says 0x15 [=KX023](http://kionixfs.kionix.com/en/document/TN014%20KX022%2C%20KX023%20Accelerometer%20Power-On%20Procedure.pdf))
 - USB plug data pins 22,23 - configured in DFU bootloader as UART RX(22) TX(23) baud rate 38400
 - motor - pin 25
 - touch button - pin 30, goes low when touched
