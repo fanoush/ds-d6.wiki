@@ -2,7 +2,7 @@
 For details see [Hardware](https://github.com/fanoush/ds-d6/wiki/Hardware)
 ### Pinout
 
-* OLED - SPI2
+* SPI2 (OLED 128x32)
 * Serial - usb data pins
 * TWI0 (HR sensor), TWI1 (accelerometer)
 * motor
