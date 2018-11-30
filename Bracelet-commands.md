@@ -1,4 +1,4 @@
-The android app for this bracelet is [com.mpow.base.framework](https://www.google.cz/search?q=com.mpow.base.framework+apk)
+The android app for DS-D6 is [com.mpow.base.framework](https://www.google.cz/search?q=com.mpow.base.framework+apk). The same rebranded [Lenovo Healthy](https://play.google.com/store/apps/details?id=com.lenovohw.base.framework) app by same developer is also used for Lenovo branded devices (e.g. [HX-06](https://www.gearbest.com/smart-watches/pp_1830584.html?wid=1433363), [HX-03F](https://www.gearbest.com/smart-watches/pp_1841708.html?wid=1433363), [HX-03W](https://www.gearbest.com/smart-watches/pp_1604426.html?wid=1433363)).
 
 Supported functions for specific bracelets are defined inside apk in files `assets/DSEBLE*.json`. The structures are somewhat redundant with same bracelet defined in multiple files, DS-D6 is defined e.g. in DSBLEBandD.json as:
 
@@ -53,7 +53,7 @@ Supported functions for specific bracelets are defined inside apk in files `asse
 >       "vendor":"Nordic"
 >     }
 
-The communication with bracelet is done via AT commands sent to BLE service 0000190b-0000-1000-8000-00805f9b34fb. On android one can use [Serial Bluetooth Terminal](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal) app, it allows custom settings of service ids.
+The communication with the device is done via AT commands sent to BLE service 0000190b-0000-1000-8000-00805f9b34fb. On android one can use [Serial Bluetooth Terminal](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal) app, it allows custom settings of service ids.
 
 ### AT Commands
 Constants for "Band_521" protocol are defined inside  class com.desay.dsbluetooth.data.cmd.BandCommandB521. 
@@ -142,7 +142,7 @@ CMD_WEATHER = "AT+AQT"
 CMD_WRISTINGTIME = "AT+HANDSUP"
 ```
 
-Also when checking firmware binary there are also few others, some of them duplicating same features in different way or having similar but different results (eg. AT/BT+VER return diferent version strings - app vs bootloader version?)
+Also when checking firmware binary there are also few others, some of them duplicating same features in different way or having similar but different results (eg. AT/BT+VER return different version strings - app vs bootloader version?)
 
 ```
 AT+ACCEL
