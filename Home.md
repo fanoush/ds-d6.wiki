@@ -31,7 +31,7 @@ builds fine, based on [feather52](https://github.com/micropython/micropython/tre
 personally low interest, nRF52832 is good enough to be more productive in high level languages
 ### Original Software
 #### DFU bootloader
-* (TODO) figure out DFU update over BT or Serial
+The app and DFU bootloader uses SoftDevice S132 version 2.0 => it is developed with Nordic SDK 11. While the bootloader is not default Nordic one and does not advertise itself with default Nordic DFU BLE service IDs, it still uses Nordic update package described e.g. [here](https://devzone.nordicsemi.com/b/blog/posts/creating-zip-package-for-dfu). And since this is SDK11 the bootloader is not secure and DFU package is not signed. Additionally the bootloader supports also DFU update via serial port (two middle usb data pins on USB connector) and for this the Nordic nrfutil tool can be used - both for generating package and also for updating. Matching nrfutil version for SDK11 is [0.5.3](https://github.com/NordicSemiconductor/pc-nrfutil/releases/tag/v0.5.3). More info about DFU update procedure [here](https://github.com/fanoush/ds-d6/wiki/DFU-update).
 #### Stock Clock app
 Possible to develop open source software to set clock and send notifications without all the bloat and privacy issues of original app. See [AT commands](https://github.com/fanoush/ds-d6/wiki/Bracelet-commands).
 
