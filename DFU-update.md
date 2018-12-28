@@ -11,4 +11,38 @@ DS-D6 firmware is developed with [Nordic SDK 11](https://infocenter.nordicsemi.c
 0x7e000 bootloader settings, UICR.NRFFW[1] points here
 
 ## DFU package
-Basically if your app is developed with SDK11 and SoftDevice S132 v2.0.0 (=>starts at 0x1c000) you can package just your app without SoftDevice or bootloader and flash it via DFU update.
+If your app is developed with SDK11 and SoftDevice S132 v2.0.0 (=>starts at 0x1c000) you can package just your app without SoftDevice or bootloader and flash it via DFU update and it should run. With newer Nordic SDKs (12 and up) this became mre complicated since the bootloader can be secure and package must be signed via private key but with SDK 11 this is still easy. The tool Nordic provides for creating packages and performing serial DPU update is called [nrfutil](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.tools%2Fdita%2Ftools%2Fnrfutil%2Fnrfutil_intro.html). As described on that linked page for legacy package format one needs 0.5.x version. Latest is [0.5.3](https://github.com/NordicSemiconductor/pc-nrfutil/releases/tag/v0.5.3)
+
+To create zip package from D6-DS.hex file (memory locations 0x1c000-0x47bd4) use following command
+
+`nrfutil dfu genpkg --application-version 65535 --application D6-DS.hex D6-DS.zip`  
+
+## serial DFU procedure
+
+To perform serial update reboot to DFU bootloader and run following command  
+
+`nrfutil dfu serial -pkg D6-DS.zip  -p /dev/ttyUSB0`  
+
+where ttyUSB0 is TTL 3.3V serial port connected to  GND and middle usb pins.
+DS-D6 usb pinout is:  
+
+ color | pin  
+ --- | ---  
+ black | GND   
+ green | RX (connect TX here)   
+ white | TX (connect RX here)  
+ red  | 5V  
+
+Default parameters are speed 38400 with no flow control. The output looks like this:  
+
+```
+$ nrfutil dfu serial -pkg D6-DS.zip  -p /dev/ttyUSB0 
+Upgrading target on /dev/ttyUSB0 with DFU package /home/pi/DS-D6/D6-DS.zip. Flow control is disabled.
+  [####################################]  100%          
+Device programmed.
+```
+
+
+ 
+
+
