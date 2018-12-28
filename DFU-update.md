@@ -17,6 +17,8 @@ To create zip package from D6-DS.hex file (memory locations 0x1c000-0x47bd4) use
 
 `nrfutil dfu genpkg --application-version 65535 --application D6-DS.hex D6-DS.zip`  
 
+result also uploaded [here](https://github.com/fanoush/ds-d6/tree/master/fwdump)
+
 ## serial DFU procedure
 
 To perform serial update reboot to DFU bootloader and run following command  
