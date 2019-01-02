@@ -49,6 +49,6 @@ To put device to DFU mode following [AT commands](https://github.com/fanoush/ds-
 BT+UPGB:1
 BT+RESET
 ```
- 
+The UPGB command writes value 1 to GPREGRET register and this is a flag for bootloader to enter DFU mode after reset. This is similar to how [Nordic bootloader works too](http://infocenter.nordicsemi.com/topic/com.nordic.infocenter.sdk5.v15.2.0/group__nrf__bootloader__config.html#ga4e1297da5d25948277b4323a6fb87659). If you implement your own firmware you should provide way to set this too so your app could be updated or original firmware could be restored. E.g. in Espruino it is possible to trigger this with `poke32(0x4000051c,1)`.
 
 
