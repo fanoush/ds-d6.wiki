@@ -43,7 +43,7 @@ Upgrading target on /dev/ttyUSB0 with DFU package /home/pi/DS-D6/D6-DS.zip. Flow
   [####################################]  100%          
 Device programmed.
 ```
-
+First it goes quickly to 100%, then it takes some time, please be patient and wait for device programmed message.
 To put device to DFU mode following [AT commands](https://github.com/fanoush/ds-d6/wiki/Bracelet-commands) can be used:  
 ```
 BT+UPGB:1
