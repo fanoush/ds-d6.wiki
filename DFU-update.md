@@ -3,7 +3,7 @@ Performing DFU update is risky and by flashing custom firmware you may easily ma
 
 ## About DS-D6 firmware
 
-DS-D6 firmware is developed with [Nordic SDK 11](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v11.0.0%2Findex.html) and uses SoftDevice S132 v2.0.0. Memory layout is described [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmem_usage%2Fmem_usage.html) and bootloader details are [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmbr_bootloader%2Fbootloader.html).
+DS-D6 firmware is developed with [Nordic SDK 11](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v11.0.0%2Findex.html) and uses SoftDevice S132 v2.0.0. Memory layout is described [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmem_usage%2Fmem_usage.html) and Nordic bootloader details are [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmbr_bootloader%2Fbootloader.html). Since Nordic bootloader sources are [freely available as part of SDK](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v11.0.0%2Fexamples_ble_dfu.html&cp=4_0_10_4_3_1) the Desay bootloader is derived from this code.
 
 0x00000-0x1BFFF - MBR and SoftDevice  
 0x1c000 main application (1.0.0 version ends at 0x47bd4)  
