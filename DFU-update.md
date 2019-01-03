@@ -43,7 +43,8 @@ Upgrading target on /dev/ttyUSB0 with DFU package /home/pi/DS-D6/D6-DS.zip. Flow
   [####################################]  100%          
 Device programmed.
 ```
-First it goes quickly to 100%, then it takes some time, please be patient and wait for device programmed message.
+First it goes quickly to 100% (package is checked?), then it takes some time. If you have usb-serial adapter with RX/TX LEDs, you should see some traffic all the time. If your adapter has no traffic LEDs please be patient and wait for 'device programmed' message.
+
 To put device to DFU mode following [AT commands](https://github.com/fanoush/ds-d6/wiki/Bracelet-commands) can be used:  
 ```
 BT+UPGB:1
@@ -51,4 +52,10 @@ BT+RESET
 ```
 The UPGB command writes value 1 to GPREGRET register and this is a flag for bootloader to enter DFU mode after reset. This is similar to how [Nordic bootloader works too](http://infocenter.nordicsemi.com/topic/com.nordic.infocenter.sdk5.v15.2.0/group__nrf__bootloader__config.html#ga4e1297da5d25948277b4323a6fb87659). If you implement your own firmware you should provide way to set this too so your app could be updated or original firmware could be restored. E.g. in Espruino it is possible to trigger this with `poke32(0x4000051c,1)`.
 
+## Updating SoftDevice and Bootloader via DFU
 
+nrfutil can also make package with just soft device or combined soft device and bootloader. bootloader is dependent on soft device version so you can update only minor versions of soft device without updating also bootloader.
+Package data is loaded into application space first so after update one needs to send application package again.
+
+(in progress)
+I have managed to update original 2.0.0 SoftDevice to 2.0.1 and I could update application after that and it worked.  I also tried softdevice 3.0 with newer bootloader however the bootloader tries to run missing application and hangs without staying in DFU update mode, will investigate more ...
