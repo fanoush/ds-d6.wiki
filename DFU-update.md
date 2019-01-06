@@ -26,7 +26,7 @@ To perform serial update reboot to DFU bootloader and run following command
 `nrfutil dfu serial -pkg D6-DS.zip  -p /dev/ttyUSB0`  
 
 where ttyUSB0 is TTL 3.3V serial port connected to  GND and middle usb pins.
-DS-D6 usb pinout is:  
+DS-D6 connector pinout is:  
 
  color | pin  
  --- | ---  
@@ -35,7 +35,7 @@ DS-D6 usb pinout is:
  white | TX (connect RX here)  
  red  | 5V  
 
-Default parameters are speed 38400 with no flow control. The output looks like this:  
+See also [this photo](https://github.com/fanoush/ds-d6/raw/master/photos/espruino-clock.jpg). Default parameters are speed 38400 with no flow control. The output looks like this:  
 
 ```
 $ nrfutil dfu serial -pkg D6-DS.zip  -p /dev/ttyUSB0 
