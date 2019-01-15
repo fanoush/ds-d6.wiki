@@ -11,7 +11,7 @@ DS-D6 firmware is developed with [Nordic SDK 11](https://infocenter.nordicsemi.c
 0x7e000 bootloader settings, UICR.NRFFW[1] points here
 
 ## DFU package
-If your app is developed with SDK11 and SoftDevice S132 v2.0.0 (=>starts at 0x1c000) you can package just your app without SoftDevice or bootloader and flash it via DFU update and it should run. With newer Nordic SDKs (12 and up) this became more complicated since the bootloader can be secure and package must be signed via private key but with SDK 11 this is still easy. The tool Nordic provides for creating packages and performing serial DFU update is called [nrfutil](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.tools%2Fdita%2Ftools%2Fnrfutil%2Fnrfutil_intro.html). As described for legacy package format one needs 0.5.x version. Latest is [0.5.3](https://github.com/NordicSemiconductor/pc-nrfutil/releases/tag/v0.5.3) Either install from source or install via pip (I tried python2 version) `sudo pip2 install nrfutil==0.5.3` Also if you have newer pip >=10 you may need to downgrade it first as described [here](https://stackoverflow.com/questions/25192794/no-module-named-pip-req) if you see same error message `sudo python2 -m pip install pip==9.0.3`
+If your app is developed with SDK11 and SoftDevice S132 v2.0.0 (=>starts at 0x1c000) you can package just your app without SoftDevice or bootloader and flash it via DFU update and it should run. With newer Nordic SDKs (12 and up) this became more complicated since the bootloader can be secure and package must be signed via private key but we are lucky that with SDK 11 this is still easy and you can upload anything. The tool Nordic provides for creating packages and performing serial DFU update is called [nrfutil](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.tools%2Fdita%2Ftools%2Fnrfutil%2Fnrfutil_intro.html). As described for legacy package format one needs 0.5.x version. Latest is [0.5.3](https://github.com/NordicSemiconductor/pc-nrfutil/releases/tag/v0.5.3) Either install from source or install via pip (I tried python2 version) `sudo pip2 install nrfutil==0.5.3` Also if you have newer pip >=10 you may need to downgrade it first as described [here](https://stackoverflow.com/questions/25192794/no-module-named-pip-req) if you see same error message `sudo python2 -m pip install pip==9.0.3`
 
 To create zip package from D6-DS.hex file (memory locations 0x1c000-0x47bd4) use following command:
 
@@ -45,7 +45,9 @@ Device programmed.
 ```
 First it goes quickly to 100% (package is checked?), then it takes some time. If you have usb-serial adapter with RX/TX LEDs, you should see some traffic all the time. If your adapter has no traffic LEDs please be patient and wait for 'device programmed' message.
 
-To put device to DFU mode following [AT commands](https://github.com/fanoush/ds-d6/wiki/Bracelet-commands) can be used:  
+If you don't see 'device programmed' but some timeout error instead then just re-run it again. Sometimes this happens but it eventually succeeds in the end. Also the quality of your usb to serial adapter may be the reason. I first tried with blackmagic probe which also includes serial port but this was constantly failing at various stages of upload  so I had to use real adapter.
+
+To put device to DFU mode just try to run the serial procedure and it will probably switch to bootloader automatically but will timeout so you need to retry. Other way is to use following [AT commands](https://github.com/fanoush/ds-d6/wiki/Bracelet-commands) over bluetooth:  
 ```
 BT+UPGB:1
 BT+RESET
@@ -59,3 +61,4 @@ Package data is loaded into application space first so after update one needs to
 
 (in progress)
 I have managed to update original 2.0.0 SoftDevice to 2.0.1 and I could update application after that and it worked.  I also tried softdevice 3.0 with newer bootloader however the bootloader tries to run missing application and hangs without staying in DFU update mode, will investigate more ...
+... another progress is that I have verified that Desay bootloader cannot successfully flash combined bootloader+softdevice package. Looks like with this variant some part of soft device is not updated correctly and result does not boot. While the bootlader itself is updated correctly the SoftDevice is not. Solution I am working on now is to update just bootloader to working Nordic one which does not have this issue but is still old and compatible with SDK11 and only then perform combined update to move from SDK11/SoftDevice 2.x to newer versions.
