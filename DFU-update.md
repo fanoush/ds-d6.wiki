@@ -1,5 +1,5 @@
 # WARNING!!!
-Performing DFU update is risky and by flashing custom firmware you may easily make this $9 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs.
+Performing DFU update is risky and by flashing custom firmware you may make this $9 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs.
 
 ## About DS-D6 firmware
 
@@ -53,12 +53,17 @@ BT+UPGB:1
 BT+RESET
 ```
 The UPGB command writes value 1 to GPREGRET register and this is a flag for bootloader to enter DFU mode after reset. This is similar to how [Nordic bootloader works too](http://infocenter.nordicsemi.com/topic/com.nordic.infocenter.sdk5.v15.2.0/group__nrf__bootloader__config.html#ga4e1297da5d25948277b4323a6fb87659). If you implement your own firmware you should provide way to set this too so your app could be updated or original firmware could be restored. E.g. in Espruino it is possible to trigger this with `poke32(0x4000051c,1)`.
+### Adafruit nrfutil fork
+If you need both the latest nrfutil for newer Nordic SDKs and this old 0.5.3 you can also use adafruit fork of old 0.5.3 code ported to python3. You can use it together with latest nrfutil as long as you install original nrfutil in python2 and adafruit one in python3. It has different command name adafruit-nrfutil and different output when sending the update but it should work too with baud rate forced to 38400 (default is 115200 for this fork). https://github.com/adafruit/Adafruit_nRF52_nrfutil
 
-## Updating SoftDevice and Bootloader via DFU
+## Updating SoftDevice and Bootloader
 
 nrfutil can also make package with just soft device or combined soft device and bootloader. bootloader is dependent on soft device version so you can update only minor versions of soft device without updating also bootloader.
+
+It is possible to upgrade 2.0.0 SoftDevice to 2.0.1 to get latest bugfixes. Upgrade package is [here](https://github.com/fanoush/ds-d6/blob/master/fwdump/sd132v201.zip)
+
 Package data is loaded into application space first so after update one needs to send application package again.
 
 (in progress)
-I have managed to update original 2.0.0 SoftDevice to 2.0.1 and I could update application after that and it worked.  I also tried softdevice 3.0 with newer bootloader however the bootloader tries to run missing application and hangs without staying in DFU update mode, will investigate more ...
+I also tried softdevice 3.0 with newer bootloader however the bootloader tries to run missing application and hangs without staying in DFU update mode, will investigate more ...
 ... another progress is that I have verified that Desay bootloader cannot successfully flash combined bootloader+softdevice package. Looks like with this variant some part of soft device is not updated correctly and result does not boot. While the bootlader itself is updated correctly the SoftDevice is not. Solution I am working on now is to update just bootloader to working Nordic one which does not have this issue but is still old and compatible with SDK11 and only then perform combined update to move from SDK11/SoftDevice 2.x to newer versions.
