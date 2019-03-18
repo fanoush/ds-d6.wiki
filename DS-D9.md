@@ -7,6 +7,6 @@ When I was figuring out DFU update I modified firmware version number strings in
 Since this DS-D9 was apparently very compatible with DS-D6 I searched for it and finally also found it on aliexpress for $11.99
 
 Differences:
-OLED is 70x40
-HR sensor is AMS7000
-D2 pin is not analog but digital charging detector
+- SSD1306 OLED resolution [is 70x40](http://forum.espruino.com/comments/14645882/)
+- HR sensor is AMS7000 (according to strings in firmware)
+- D2 pin (charging voltage/detector) is not analog but digital, D3 (battery voltage) is still analog
