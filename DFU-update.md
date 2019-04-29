@@ -67,3 +67,6 @@ Package data is loaded into application space first so after update one needs to
 (in progress)
 I also tried softdevice 3.0 with newer bootloader however the bootloader tries to run missing application and hangs without staying in DFU update mode, will investigate more ...
 ... another progress is that I have verified that Desay bootloader cannot successfully flash combined bootloader+softdevice package. Looks like with this variant some part of soft device is not updated correctly and result does not boot. While the bootlader itself is updated correctly the SoftDevice is not. Solution I am working on now is to update just bootloader to working Nordic one which does not have this issue but is still old and compatible with SDK11 and only then perform combined update to move from SDK11/SoftDevice 2.x to newer versions.
+
+Oh, looks like this is known nordic bug described here
+https://devzone.nordicsemi.com/f/nordic-q-a/16774/updating-from-s132-v2-0-x-to-s132-v3-0-0-with-dual-bank-bootloader-from-sdk-v11-0-0-does-not-work
