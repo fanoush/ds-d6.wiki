@@ -68,5 +68,101 @@ Package data is loaded into application space first so after update one needs to
 I also tried softdevice 3.0 with newer bootloader however the bootloader tries to run missing application and hangs without staying in DFU update mode, will investigate more ...
 ... another progress is that I have verified that Desay bootloader cannot successfully flash combined bootloader+softdevice package. Looks like with this variant some part of soft device is not updated correctly and result does not boot. While the bootlader itself is updated correctly the SoftDevice is not. Solution I am working on now is to update just bootloader to working Nordic one which does not have this issue but is still old and compatible with SDK11 and only then perform combined update to move from SDK11/SoftDevice 2.x to newer versions.
 
+### Fixing Desay bootloader
 Oh, looks like this is known nordic bug described here
 https://devzone.nordicsemi.com/f/nordic-q-a/16774/updating-from-s132-v2-0-x-to-s132-v3-0-0-with-dual-bank-bootloader-from-sdk-v11-0-0-does-not-work
+
+Here is relevant code in desay bootloader binary (decompiled by `arm-none-eabi-objdump -D -bihex -marm ds-d6-bootloader.hex -Mforce-thumb > ds-d6-bootloader.S`) so looks like wrong, unaligned block size is in register r4
+
+```
+<dfu_sd_image_swap>:
+   7a7c8:       e92d 41f0       stmdb   sp!, {r4, r5, r6, r7, r8, lr}
+   7a7cc:       b088            sub     sp, #32
+   7a7ce:       4668            mov     r0, sp
+bootloader_settings_get(&boot_settings);
+   7a7d0:       f7ff fad8       bl      0x79d84
+   7a7d4:       9803            ldr     r0, [sp, #12] ; r0=boot_settings.sd_image_size
+if (boot_settings.sd_image_size == 0)
+    {
+        return NRF_SUCCESS;
+    }
+   7a7d6:       2800            cmp     r0, #0
+   7a7d8:       d02b            beq.n   0x7a832
+   if ((SOFTDEVICE_REGION_START + boot_settings.sd_image_size) > boot_settings.sd_image_start)
+   7a7da:       9a06            ldr     r2, [sp, #24] ;r2=boot_settings.sd_image_start
+   7a7dc:       f500 5080       add.w   r0, r0, #4096   ; 0x1000 ; +SOFTDEVICE_REGION_START
+   7a7e0:       f44f 5180       mov.w   r1, #4096       ; 0x1000 ; r1=SOFTDEVICE_REGION_START
+   7a7e4:       4290            cmp     r0, r2
+   7a7e6:       d927            bls.n   0x7a838
+        uint32_t sd_start        = SOFTDEVICE_REGION_START;
+        uint32_t block_size      = (boot_settings.sd_image_start - sd_start) / 2;
+        uint32_t image_end       = boot_settings.sd_image_start + boot_settings.sd_image_size;
+        uint32_t img_block_start = boot_settings.sd_image_start + 2 * block_size;
+        uint32_t sd_block_start  = sd_start + 2 * block_size;
+
+   7a7e8:       f5a2 5080       sub.w   r0, r2, #4096   ; 0x1000 ; r0 =boot_settings.sd_image_start - sd_start
+   7a7ec:       0844            lsrs    r4, r0, #1 ;r4 = block_size = (boot_settings.sd_image_start - sd_start) / 2;
+   7a7ee:       4610            mov     r0, r2 ; boot_settings.sd_image_start
+   7a7f0:       9a03            ldr     r2, [sp, #12]; boot_settings.sd_image_size
+   7a7f2:       eb00 0644       add.w   r6, r0, r4, lsl #1	;r6 = img_block_start = boot_settings.sd_image_start + 2 * block_size;
+   7a7f6:       1887            adds    r7, r0, r2 		;r7= image_end       = boot_settings.sd_image_start + boot_settings.sd_image_size;
+       if (SD_SIZE_GET(MBR_SIZE) < boot_settings.sd_image_size)
+        {
+    7a7f8:       f44f 5040       mov.w   r0, #12288      ; 0x3000
+   7a7fc:       460d            mov     r5, r1 ; r5=sd_start = SOFTDEVICE_REGION_START;
+   7a7fe:       6880            ldr     r0, [r0, #8]	;r0=SD_SIZE_GET(MBR_SIZE)
+   7a800:       eb01 0844       add.w   r8, r1, r4, lsl #1	;r8 = sd_block_start  = sd_start + 2 * block_size;
+   7a804:       4290            cmp     r0, r2
+   7a806:       d20e            bcs.n   0x7a826
+           err_code = dfu_copy_sd((uint32_t *)(sd_start + block_size),
+                                   (uint32_t *)(sd_start + block_size),
+                                   sizeof(uint32_t));
+   7a808:       f504 5080       add.w   r0, r4, #4096   ; 0x1000
+   7a80c:       2204            movs    r2, #4
+   7a80e:       4601            mov     r1, r0
+   7a810:       f7ff fd73       bl      0x7a2fa
+            VERIFY_SUCCESS(err_code);
+   7a814:       2800            cmp     r0, #0
+   7a816:       d10c            bne.n   0x7a832
+           err_code = dfu_copy_sd((uint32_t *)sd_start, (uint32_t *)sd_start, sizeof(uint32_t));
+    7a818:       4629            mov     r1, r5
+   7a81a:       2204            movs    r2, #4
+   7a81c:       4608            mov     r0, r1
+   7a81e:       f7ff fd6c       bl      0x7a2fa
+           VERIFY_SUCCESS(err_code);
+   7a822:       2800            cmp     r0, #0
+   7a824:       d105            bne.n   0x7a832
+        return dfu_sd_img_block_swap((uint32_t *)img_block_start,
+                                     (uint32_t *)sd_block_start,
+                                     image_end - img_block_start,
+                                     block_size);
+   7a826:       1bba            subs    r2, r7, r6
+   7a828:       4623            mov     r3, r4
+   7a82a:       4641            mov     r1, r8
+   7a82c:       4630            mov     r0, r6
+   7a82e:       f000 f837       bl      0x7a8a0
+   7a832:       b008            add     sp, #32
+   7a834:       e8bd 81f0       ldmia.w sp!, {r4, r5, r6, r7, r8, pc}
+else
+           return dfu_copy_sd((uint32_t *)boot_settings.sd_image_start,
+                               (uint32_t *)SOFTDEVICE_REGION_START,
+                               boot_settings.sd_image_size);
+   7a838:       9a03            ldr     r2, [sp, #12]
+   7a83a:       9806            ldr     r0, [sp, #24]
+   7a83c:       f7ff fd5d       bl      0x7a2fa
+   7a840:       e7f7            b.n     0x7a832
+
+
+dfu_copy_sd:
+   7a2fa:       b51f            push    {r0, r1, r2, r3, r4, lr}
+   7a2fc:       2301            movs    r3, #1
+   7a2fe:       9300            str     r3, [sp, #0]
+   7a300:       e9cd 0101       strd    r0, r1, [sp, #4]
+   7a304:       0890            lsrs    r0, r2, #2
+   7a306:       9003            str     r0, [sp, #12]
+   7a308:       4668            mov     r0, sp
+   7a30a:       df18            svc     24
+   7a30c:       b004            add     sp, #16
+   7a30e:       bd10            pop     {r4, pc}
+
+```
