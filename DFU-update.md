@@ -72,8 +72,17 @@ I also tried softdevice 3.0 with newer bootloader however the bootloader tries t
 Oh, looks like this is known nordic bug described here
 https://devzone.nordicsemi.com/f/nordic-q-a/16774/updating-from-s132-v2-0-x-to-s132-v3-0-0-with-dual-bank-bootloader-from-sdk-v11-0-0-does-not-work
 
-Here is relevant code in desay bootloader binary (decompiled by `arm-none-eabi-objdump -D -bihex -marm ds-d6-bootloader.hex -Mforce-thumb > ds-d6-bootloader.S`) so looks like wrong, unaligned block size is in register r4
-
+Below is relevant code in desay bootloader binary (decompiled by `arm-none-eabi-objdump -D -bihex -marm ds-d6-bootloader.hex -Mforce-thumb > ds-d6-bootloader.S`).  Looks like wrong, unaligned block size is in register r4 so what we need is to replace this:
+```
+   7a7e8:       f5a2 5080       sub.w   r0, r2, #4096   ; 0x1000 ; r0 =boot_settings.sd_image_start - sd_start
+   7a7ec:       0844            lsrs    r4, r0, #1 ;r4 = block_size = (boot_settings.sd_image_start - sd_start) / 2;
+```
+with this
+```
+   7a7e8:       f44f 4450       mov.w   r4, #53248      ; 0xd000
+   7a7ec:       bf00            nop
+```
+Full listing of relevant code:
 ```
 <dfu_sd_image_swap>:
    7a7c8:       e92d 41f0       stmdb   sp!, {r4, r5, r6, r7, r8, lr}
