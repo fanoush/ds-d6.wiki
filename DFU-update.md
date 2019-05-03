@@ -1,5 +1,5 @@
 # WARNING!!!
-Performing DFU update is risky and by flashing custom firmware you may make this $9 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs.
+Performing DFU update is risky and by flashing custom firmware you may make this ~~$9~~ ~~$6~~ $7 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs.
 
 ## About DS-D6 firmware
 
@@ -82,7 +82,9 @@ with this
    7a7e8:       f44f 4450       mov.w   r4, #53248      ; 0xd000
    7a7ec:       bf00            nop
 ```
-Full listing of relevant code:
+I have uploaded DFU package for this fixed bootloader alone and also together with SoftDevice 2.0.1, check DS-D6-desay-bootloader-fix* zips in [fwdump folder](https://github.com/fanoush/ds-d6/blob/master/fwdump/) and verified this indeed successfully flashes combined package with SoftDevice 132v3.0.0 and SDK12 based bootloader.
+
+Full listing of buggy dfu_sd_image_swap method:
 ```
 <dfu_sd_image_swap>:
    7a7c8:       e92d 41f0       stmdb   sp!, {r4, r5, r6, r7, r8, lr}
