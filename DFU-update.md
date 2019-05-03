@@ -1,5 +1,5 @@
 # WARNING!!!
-Performing DFU update is risky and by flashing custom firmware you may make this ~~$9~~ ~~$6~~ $7 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs.
+Performing DFU update is risky and by flashing custom firmware you may make this ~~$9.99~~ ~~$6.99~~ $7.99 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs.
 
 ## About DS-D6 firmware
 
@@ -176,4 +176,14 @@ dfu_copy_sd:
    7a30c:       b004            add     sp, #16
    7a30e:       bd10            pop     {r4, pc}
 
+```
+Additionally, there is almost the same code in the method dfu_sd_image_validate() which is run when something fails and softdevice update is interrupted, this will continue and try again to finish the copy. Here needs to be replaced this:
+```
+        0007a860 a2 f5 80 50     sub.w      r0,r2,#0x1000
+        0007a864 43 08           lsr        r3,r0,#0x1
+```
+with this
+```
+        0007a860 4f f4 50 43     mov.w      r3,#0xd000
+        0007a864 00 bf           nop
 ```
