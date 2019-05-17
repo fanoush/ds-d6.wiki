@@ -86,7 +86,7 @@ with this
    7a7e8:       f44f 4450       mov.w   r4, #53248      ; 0xd000
    7a7ec:       bf00            nop
 ```
-I have uploaded DFU package for this fixed bootloader alone and also together with SoftDevice 2.0.1, check DS-D6-desay-bootloader-fix* zips in [fwdump folder](https://github.com/fanoush/ds-d6/blob/master/fwdump/) and verified this indeed successfully flashes combined package with SoftDevice 132v3.0.0 and SDK12 based bootloader.
+I have uploaded DFU package for this fixed bootloader alone and also together with SoftDevice 2.0.1, check DS-D6-desay-bootloader-fix* zips in [fwdump folder](https://github.com/fanoush/ds-d6/blob/master/fwdump/). I have also verified that this indeed successfully flashes combined package with SoftDevice 132v3.0.0 and SDK12 based Espruino bootloader.
 
 Full listing of buggy dfu_sd_image_swap method:
 ```
