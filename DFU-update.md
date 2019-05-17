@@ -11,7 +11,7 @@ DS-D6 firmware is developed with [Nordic SDK 11](https://infocenter.nordicsemi.c
 0x7e000 bootloader settings, UICR.NRFFW[1] points here
 
 ## DFU package
-If your app is developed with SDK11 and SoftDevice S132 v2.0.0 (=>starts at 0x1c000) you can package just your app without SoftDevice or bootloader and flash it via DFU update and it should run. With newer Nordic SDKs (12 and up) this became more complicated since the bootloader can be secure and package must be signed via private key but we are lucky that with SDK 11 this is still easy and you can upload anything. The tool Nordic provides for creating packages and performing serial DFU update is called [nrfutil](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.tools%2Fdita%2Ftools%2Fnrfutil%2Fnrfutil_intro.html). As described for legacy package format one needs 0.5.x version. Latest is [0.5.3](https://github.com/NordicSemiconductor/pc-nrfutil/releases/tag/v0.5.3) Either install from source or install via pip (I tried python2 version) `sudo pip2 install nrfutil==0.5.3` Also if you have newer pip >=10 you may need to downgrade it first as described [here](https://stackoverflow.com/questions/25192794/no-module-named-pip-req) if you see same error message `sudo python2 -m pip install pip==9.0.3`
+If your app is developed with SDK11 and SoftDevice S132 v2.0.0 (=>starts at 0x1c000) you can package just your app without SoftDevice or bootloader and flash it via DFU update over serial or bluetooth and it should run. With newer Nordic SDKs (12 and up) this became more complicated since the bootloader can be secure and package must be signed via private key but we are lucky that with SDK 11 this is still easy and you can upload anything. The tool Nordic provides for creating packages and performing serial DFU update is called [nrfutil](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.tools%2Fdita%2Ftools%2Fnrfutil%2Fnrfutil_intro.html). As described for legacy package format one needs 0.5.x version. Latest is [0.5.3](https://github.com/NordicSemiconductor/pc-nrfutil/releases/tag/v0.5.3) Either install from source or install via pip (I tried python2 version) `sudo pip2 install nrfutil==0.5.3` Also if you have newer pip >=10 you may need to downgrade it first as described [here](https://stackoverflow.com/questions/25192794/no-module-named-pip-req) if you see same error message `sudo python2 -m pip install pip==9.0.3`
 
 To create zip package from D6-DS.hex file (memory locations 0x1c000-0x47bd4) use following command:
 
@@ -19,7 +19,7 @@ To create zip package from D6-DS.hex file (memory locations 0x1c000-0x47bd4) use
 
 Result also uploaded [here](https://github.com/fanoush/ds-d6/tree/master/fwdump).
 
-## serial DFU procedure
+## Serial DFU procedure
 
 To perform serial update reboot to DFU bootloader and run following command  
 
@@ -55,6 +55,10 @@ BT+RESET
 The UPGB command writes value 1 to GPREGRET register and this is a flag for bootloader to enter DFU mode after reset. This is similar to how [Nordic bootloader works too](http://infocenter.nordicsemi.com/topic/com.nordic.infocenter.sdk5.v15.2.0/group__nrf__bootloader__config.html#ga4e1297da5d25948277b4323a6fb87659). If you implement your own firmware you should provide way to set this too so your app could be updated or original firmware could be restored. E.g. in Espruino it is possible to trigger this with `poke32(0x4000051c,1)`.
 ### Adafruit nrfutil fork
 If you need both the latest nrfutil for newer Nordic SDKs and this old 0.5.3 you can also use adafruit fork of old 0.5.3 code ported to python3. You can use it together with latest nrfutil as long as you install original nrfutil in python2 and adafruit one in python3. It has different command name adafruit-nrfutil and different output when sending the update but it should work too with baud rate forced to 38400 (default is 115200 for this fork). https://github.com/adafruit/Adafruit_nRF52_nrfutil
+
+## Bluetooth DFU via D6Flasher
+
+There is now user friendly Android app for flashing custom firmware over bluetooth done by [atc1441](https://github.com/atc1441/D6Flasher), see Google Play page [here](https://play.google.com/store/apps/details?id=com.atcnetz.ble.readwrite)
 
 ## Updating SoftDevice and Bootloader
 
