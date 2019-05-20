@@ -8,7 +8,7 @@ Since this DS-D9 was apparently very compatible with DS-D6 I searched for it and
 
 Differences:
 - SSD1306 OLED resolution [is 70x40](http://forum.espruino.com/comments/14645882/)
-- HR sensor is AMS7000 (according to strings in firmware)
+- HR sensor is HRS3300 according to strings in firmware that works (it is AMS7000 in latest stable DS-D9 firmware but that one fails to show heartrate in mine)
 - D2 pin (charging voltage/detector) is not analog but digital, D3 (battery voltage) is still analog
 
 ![Espruino on DS-D9](https://github.com/fanoush/ds-d6/raw/master/photos/espruino-DSD9.jpg)
