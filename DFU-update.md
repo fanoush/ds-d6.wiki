@@ -1,9 +1,9 @@
 # WARNING!!!
-Performing DFU update is risky and by flashing custom firmware you may make this ~~$9.99~~ ~~$6.99~~ $7.99 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs.
+Performing DFU update is risky and by flashing custom firmware you may make this ~~$9.99~~ ~~$6.99~~ $7.99 watch semi-bricked. With good luck it may be enough to drain the battery to perform reset but most probably you may need to open the watch and attach SWD debugger to restore it to working order. Do not attempt to flash anything if you are not willing to open the device in case something goes wrong. My suggestion is to get at least two devices and use one with front glass removed for testing and flash only verified code to unopened watch. It may also make sense to enable watchdog timer in your code so it reboots when your code hangs (see e.g. [here](http://forum.espruino.com/conversations/280747/?offset=175#14764146)).
 
 ## About DS-D6 firmware
 
-DS-D6 firmware is developed with [Nordic SDK 11](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v11.0.0%2Findex.html) and uses SoftDevice S132 v2.0.0. Memory layout is described [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmem_usage%2Fmem_usage.html) and Nordic bootloader details are [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmbr_bootloader%2Fbootloader.html). Since Nordic bootloader sources are [freely available as part of SDK](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v11.0.0%2Fexamples_ble_dfu.html&cp=4_0_10_4_3_1) the Desay bootloader is derived from this code.
+DS-D6 firmware is developed with [Nordic SDK 11](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v11.0.0%2Findex.html) and uses SoftDevice S132 v2.0.0. Memory layout is described [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmem_usage%2Fmem_usage.html) and Nordic bootloader details are [here](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.s132.sds%2Fdita%2Fsoftdevices%2Fs130%2Fmbr_bootloader%2Fbootloader.html). Since Nordic bootloader sources are [freely available as part of SDK](https://infocenter.nordicsemi.com/index.jsp?topic=%2Fcom.nordic.infocenter.sdk5.v11.0.0%2Fexamples_ble_dfu.html&cp=4_0_10_4_3_1) the Desay bootloader is derived from this code (including bugs, see below).
 
 0x00000-0x1BFFF - MBR and SoftDevice  
 0x1c000 main application (1.0.0 version ends at 0x47bd4)  
@@ -68,13 +68,13 @@ It is possible to upgrade 2.0.0 SoftDevice to 2.0.1 to get latest bugfixes. Upgr
 
 Package data is loaded into application space first so after update one needs to send application package again.
 
-(in progress)
-I also tried softdevice 3.0 with newer bootloader however the bootloader tries to run missing application and hangs without staying in DFU update mode, will investigate more ...
-... another progress is that I have verified that Desay bootloader cannot successfully flash combined bootloader+softdevice package. Looks like with this variant some part of soft device is not updated correctly and result does not boot. While the bootlader itself is updated correctly the SoftDevice is not. Solution I am working on now is to update just bootloader to working Nordic one which does not have this issue but is still old and compatible with SDK11 and only then perform combined update to move from SDK11/SoftDevice 2.x to newer versions.
+I also tried softdevice 3.0 with newer bootloader however I have verified that Desay bootloader cannot successfully flash such combined bootloader+softdevice package. Looks like  some part of soft device is not updated correctly and result does not boot. While the bootloader itself is updated correctly the SoftDevice is not. 
+Later  I found that this is in fact known Nordic bug described here
+https://devzone.nordicsemi.com/f/nordic-q-a/16774/updating-from-s132-v2-0-x-to-s132-v3-0-0-with-dual-bank-bootloader-from-sdk-v11-0-0-does-not-work
+
+I have binary patched the bug in existing bootloader (for details see below) and working bootloader is [here](https://github.com/fanoush/ds-d6/tree/master/fwdump). You first need to update existing bootloader with the *-fixed-* DFU zip and only then you can safely use combined packages with newer soft device and bootloader.
 
 ### Fixing Desay bootloader
-Oh, looks like this is known nordic bug described here
-https://devzone.nordicsemi.com/f/nordic-q-a/16774/updating-from-s132-v2-0-x-to-s132-v3-0-0-with-dual-bank-bootloader-from-sdk-v11-0-0-does-not-work
 
 Below is relevant code in desay bootloader binary (decompiled by `arm-none-eabi-objdump -D -bihex -marm ds-d6-bootloader.hex -Mforce-thumb > ds-d6-bootloader.S`).  Looks like wrong, unaligned block size is in register r4 so what we need is to replace this:
 ```
