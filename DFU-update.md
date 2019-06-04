@@ -35,7 +35,7 @@ DS-D6 connector pinout is:
  white | TX (connect RX here)  
  red  | 5V  
 
-See also [this photo](https://github.com/fanoush/ds-d6/raw/master/photos/espruino-clock.jpg). Default parameters are speed 38400 with no flow control. The output looks like this:  
+See also [this photo](https://github.com/fanoush/ds-d6/raw/master/photos/dfu-serial-updating.jpg). Default parameters are speed 38400 with no flow control. The output looks like this:  
 
 ```
 $ nrfutil dfu serial -pkg D6-DS.zip  -p /dev/ttyUSB0 
