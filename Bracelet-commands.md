@@ -169,9 +169,144 @@ AT+ANCS
 AT+RESETREAS
 AT+READDATA
 ```
+Here is also some additional commands info from https://github.com/sulancheng/myble/blob/master/blelab/src/main/java/com/desay/corn/blelab/NordicSeriesDevices.java
+translated to english
+```
+//The bracelet is not activated by default. After sending AT+BOND, the bracelet vibrates, click the bracelet button, report AT+BOND: OK to the upper layer, and the binding ends.
+    public static final String CMD_BOND = "AT+BOND";
+    / / The actual return version depends on the situation, such as AT + VER: 1.0.1
+    public static final String CMD_BAND_VERSION = "BT+VER";
+    / / User information
+    public static final String CMD_BAND_USER = "AT+USER";
+    / / Query / set the current time
+    public static final String CMD_SYN_TIME = "AT+DT";
+    // Bracelet alarm clock 1
+    public static final String CMD_SET_CLOCK_ONE = "AT+ALARM";
+    // Bracelet alarm clock 1
+    public static final String CMD_SET_CLOCK_TWO = "AT+ALARM2";
+    / / Get the bracelet power
+    public static final String CMD_BATTERY = "AT+BATT";
+    / / Set or get the total number of steps in the bracelet, AT + PACE query, AT + PACE = 01234 settings, (format is 5, less than zero)
+    public static final String CMD_STEP = "AT+PACE";
+    /**
+     * AT+SIT=030,0100,2223,1
+     * AT+SIT:cycle,start_time,stop_time,switch
+     * ycle: cycle, in minutes
+     Start_time: start time (representing meaning, the first two digits represent the clock, the last two digits represent the minute, for example, 0100 means 1:00, 2223 means 22:23)
+     Stop_time: end time (same as above)
+     Switch: Switch 1: On 0: Off
+     (Between the start time and the end time of the setting, every minute of the interval, if the number of steps does not reach the limit, it is considered to be sedentary, then the vibration reminds)
+     *
+     * **/
+    public static final String CMD_SIT_SETTINGS = "AT+SIT";
+    /**
+     * AT+PUSH=type, phone_num, time_long call reminder push
+     * type: type (number or Chinese name) 0: number 1: Chinese name
+     * phone_num: when Type is a number, phone_num is data
+     * time_long: bright time (seconds)
+     * **/
+    public static final String CMD_PHONE_CALL = "AT+PUSH";
+
+    // APP sends the Chinese byte stream preparation instruction of the incoming call
+    public static final String CMD_PUSH_CH = "AT+ZI";
+    /**
+     * Request: AT+DATA=num
+     * Reply AT+DATA: type, len, fulllen, num, total, crc, en
+     * In the request command, num is the serial number of the package.
+     * The type in the return instruction is the data type, 0: for motion, and 7 for sleep.
+     * len is the effective length of the current package,
+     * Fulllen is the total length of the current package,
+     * num is the package serial number,
+     * total is the total number of packages (how many fulllen length packages),
+     * crc is the package check,
+     * en is the encryption of the secondary package. Repeatedly issued after verification
+     * **/
+    public static final String CMD_REQUEST_DATA = "AT+DATA";
+
+
+    / / Get the bracelet unique identification code
+//    public static final String CMD_GET_SN = "AT+SN";
+
+    / / Set the bracelet language AT + LAN = 0/1
+    / / Set the bracelet language: 0: English
+    // 1: Chinese
+    public static final String CMD_SET_LAN = "AT+LAN";
+
+
+    / / Set the bracelet movement target AT + DEST = 10000 five digits, the insufficient digits need to fill zero
+    // AT+DEST=00000 is the function to turn off
+    public static final String CMD_SETSPORT_AIM = "AT+DEST";
+    /**
+     * APP configuration raises the hand to display AT+HANDSUP=1
+     * Parameters:
+     * 0: off
+     * 1: Automatic
+     * 2: left hand
+     * 3: Right hand
+     **/
+    public static final String CMD_HANDUP = "AT+HANDSUP";
 
 
 
+    // Special motion 1 is start, 0 is exit AT+RUN =1 /0
+    public static final String CMD_START_RUN = "AT+RUN";
+    /**
+     * AT+TOPACE = 1 Open the real-time sync step interface
+     * AT+TOPACE = 0 Turn off the real-time sync step interface
+     * **/
+    public static final String CMD_SYN_TIMELY_STEPS = "AT+TOPACE";
+    /**
+     * AT+SYN = 1 notification bracelet display synchronization interface
+     * AT+SYN = 0 to notify the bracelet to close the synchronization interface
+     * **/
+    public static final String CMD_SET_SYN_FLAG = "AT+SYN";
+    /**
+     * Synchronize music playback status
+     * AT+MUSICPLY = 1 notification shows the icon that has been played
+     * AT+MUSICPLY = 0 notification shows the icon that stops playing
+     * **/
+    public static final String CMD_SYN_MUSICPLAY_STATE = "AT+MUSICPLY";
+    /**
+     * AT+HEART = 1 control bracelet test heart rate begins
+     * AT+HEART = 0 Forced control bracelet test heart rate end
+     * **/
+    public static final String CMD_STATIC_HEART = "AT+HEART";
+    / / Find the bracelet
+    public static final String CMD_FIND_BAND = "AT+FINDBT";
+    /**
+     * Set time zone, East 8th zone is 0
+     * For example, Dongjiu District
+     * AT+TIMEZONE = （9-1）*3600
+     **/
+    public static final String CMD_SYN_TIME_ZONE = "AT+TIMEZONE";
+    /**
+     * Remote photo taking
+     * AT+CAMERA = 1 notification bracelet display photo interface
+     * AT+CAMERA = 0 informs the bracelet to end the camera interface
+     * **/
+    public static final String CMD_CAMERA_FLAG = "AT+CAMERA";
+    / / Turn music on or off
+    public static final String CMD_MUSIC = "AT+MUSIC";
+    public static final String BAND_MUSIC_CMD_PLAY = "NT+MUSICON";
+    public static final String BAND_MUSIC_CMD_PAUSE = "AT+MUSICPAUSE";
+    public static final String BAND_MUSIC_CMD_NEXT = "NT+MUSICNEXT";
+    public static final String BAND_MUSIC_CMD_PRE = "NT+MUSICPRE";
+
+
+    / / Find the phone AT + FINDPHONE = 1 / 0
+    public static final String CMD_FIND_PHONE = "AT+FINDPHONE";
+
+    / / Set the bracelet display unit
+    public static final String CMD_SET_DISTANCE_UNITS = "AT+UNITS";
+
+    //    //find phone notify
+    public static final String BAND_FIND_PHONE_CMD = "NT+BEEP";
+
+    //    //timely steps
+    public static final String TIMELY_STEPS_NOTIF = "NT+TOPACE";
+    //    //camera
+    public static final String CMD_BAND_PHOTO = "NT+CAMERA";
+```
 
 
 
