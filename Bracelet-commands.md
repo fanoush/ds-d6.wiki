@@ -53,7 +53,9 @@ Supported functions for specific bracelets are defined inside apk in files `asse
 >       "vendor":"Nordic"
 >     }
 
-The communication with the device is done via AT commands sent to BLE service 0000190b-0000-1000-8000-00805f9b34fb. On android one can use [Serial Bluetooth Terminal](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal) app, it allows custom settings of service ids.
+The communication with the device is done via AT commands sent to BLE services 0000190b-0000-1000-8000-00805f9b34fb or 0000190a-0000-1000-8000-00805f9b34fb. Both appears to work in almost same way and accept (same?) AT commands. Looks like Mpow android app uses 190a service so that one may be preferred - it was verified some functionality related to notification messages (AT+PUSH command) work better with 190a service than 190b.
+
+On android one can use [Serial Bluetooth Terminal](https://play.google.com/store/apps/details?id=de.kai_morich.serial_bluetooth_terminal) app as it allows custom settings of service ids - scan for LE devices, hold on device name and select Edit menu, then select 'Custom' choice and you can select service guid, then you can select characteristics for read and write (there is only one choice for each - 3,4 for service 190b, 1,2 for service 190a).
 
 ### AT Commands
 Constants for "Band_521" protocol are defined inside  class com.desay.dsbluetooth.data.cmd.BandCommandB521. 
@@ -191,7 +193,7 @@ translated to english
     /**
      * AT+SIT=030,0100,2223,1
      * AT+SIT:cycle,start_time,stop_time,switch
-     * ycle: cycle, in minutes
+     * cycle: cycle, in minutes
      Start_time: start time (representing meaning, the first two digits represent the clock, the last two digits represent the minute, for example, 0100 means 1:00, 2223 means 22:23)
      Stop_time: end time (same as above)
      Switch: Switch 1: On 0: Off
@@ -308,5 +310,5 @@ translated to english
     public static final String CMD_BAND_PHOTO = "NT+CAMERA";
 ```
 
-Also it looks like the Desay Bluetooth library that is used in the mpow app is here https://github.com/jaysonjh/DesayBluetooth_Android so one could use it in own Android app and there is also react native module that using this libraery here https://github.com/jaysonjh/react-native-dsbluetooth
+Also it looks like the Desay Bluetooth library that is used in the Mpow app is here https://github.com/jaysonjh/DesayBluetooth_Android so one could use it in own Android app (and have support for many/all Desay devices out of box as the assets/*.json files with device configuration are part of the library). There is also react native module that is using this library here https://github.com/jaysonjh/react-native-dsbluetooth
 
