@@ -310,5 +310,5 @@ translated to english
     public static final String CMD_BAND_PHOTO = "NT+CAMERA";
 ```
 
-Also it looks like the Desay Bluetooth library that is used in the Mpow app is here https://github.com/jaysonjh/DesayBluetooth_Android so one could use it in own Android app (and have support for many/all Desay devices out of box as the assets/*.json files with device configuration are part of the library). There is also react native module that is using this library here https://github.com/jaysonjh/react-native-dsbluetooth
+Also it looks like the Desay Bluetooth library that is used in the Mpow app is here https://github.com/jaysonjh/DesayBluetooth_Android so one could use it in own Android app (and have support for many/all Desay devices out of box as the assets/*.json files with device configuration are part of the library). There is also react native module that is using this library here https://github.com/jaysonjh/react-native-dsbluetooth and also here https://github.com/desayteam/dsbluetooth
 
