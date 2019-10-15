@@ -56,9 +56,15 @@ The UPGB command writes value 1 to GPREGRET register and this is a flag for boot
 ### Adafruit nrfutil fork
 If you need both the latest nrfutil for newer Nordic SDKs and this old 0.5.3 you can also use adafruit fork of old 0.5.3 code ported to python3. You can use it together with latest nrfutil as long as you install original nrfutil in python2 and adafruit one in python3. It has different command name adafruit-nrfutil and different output when sending the update but it should work too with baud rate forced to 38400 (default is 115200 for this fork). https://github.com/adafruit/Adafruit_nRF52_nrfutil
 
-## Bluetooth DFU via D6Flasher
+## Bluetooth DFU procedure
+
+### D6Flasher
 
 There is now user friendly Android app for flashing custom firmware over bluetooth done by [atc1441](https://github.com/atc1441/D6Flasher), see Google Play page [here](https://play.google.com/store/apps/details?id=com.atcnetz.ble.readwrite)
+### desay_dfu.py - python flasher script for Linux/Bluez/gatttool
+
+https://github.com/fanoush/ds-d6/blob/master/fwdump/README.md#desay_dfupy-flasher
+
 
 ## Updating SoftDevice and Bootloader
 
