@@ -1,15 +1,16 @@
 ## Status
-Espruino 2.00 is working fine with all the hardware. There are no known issues to be solved. It it ready for your code.
+Espruino is working fine with all the hardware. There are no known issues to be solved. It it ready for your code.
 
-[DFU zip package](https://github.com/fanoush/ds-d6/tree/master/espruino) can be flashed via [DFU update](https://github.com/fanoush/ds-d6/wiki/DFU-update) procedure and it is also possible to restore original fitneass app back or flash updated Espruino without opening the watch.
+[DFU zip package](https://github.com/fanoush/ds-d6/tree/master/espruino) can be flashed via [DFU update](https://github.com/fanoush/ds-d6/wiki/DFU-update) procedure and it is also possible to restore original fitness app back or flash updated Espruino without opening the watch.
+You can either use build based on Nordic SDK11 which works with existing bootloader and bluetooth stack or you can use the more involved procedure and upgrade bootloader and Bluetooth SoftDevice to newer version which gives you few extra bluetooth features and better compatibility with upstream Espruino. 
 
 ## Info
 
-Espruino is javascript for microcontrollers. It is very easy for development and  for trying stuff interactively (probe various buses, try different drivers) - much heasier than building C code. Espruino has excellent support for nRF52832 chip because official Espruino boards are based on it.
+Espruino is javascript for microcontrollers. It is very easy for development and  for trying stuff interactively (probe various buses, try different drivers) - much easier than building C code. Espruino has excellent support for nRF52832 chip because official Espruino boards are based on it.
 
 ## Tips & gotchas
 
-If you do not to want to open your watch to reset or restore it some precaution is needed. Make sure you avoid common pitfalls
+If you do not to want to open your watch to reset or restore it, some precaution is needed. Make sure you avoid common pitfalls
 
 - do not turn off both bluetooth and serial console without having a way to enable the console back and/or reset device and reboot to bootloader from your running app
 
