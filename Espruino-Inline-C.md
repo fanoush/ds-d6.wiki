@@ -1,6 +1,6 @@
 Espruino device can run native code dynamicaly from binary data. The easiest way to generate such binary code in proper format is to use inline C compiler as described here https://www.espruino.com/InlineC
 
-This allows you to develop and test quickly interactively even low level C code without building and uploading full native application. 
+This allows you to develop and test quickly and interactively even low level C code without building and uploading full native application. 
 
 Espruino website hosts InlineC compiler service for official boards only, however you can run your own version quite easily and even with additional features enabled.
 
