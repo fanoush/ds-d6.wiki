@@ -62,6 +62,7 @@ To run the code you must temporarily disconnect from the device to allow bluetoo
 
 - Write UICR:
 
+This will enable rest pin, turn off NFC functionality on NFC pins and enable bootloader at address 0x7a000. Do not run this unless you have valid bootloader stored there!
 ```
 NRF.onRestart=function(){
 poke32(0x4001e504,1);while(!peek32(0x4001e400)); // enable flash writing
@@ -77,17 +78,10 @@ NRF.restart();
 
 ### Flashing bootloader
 
-For writing to flash memory in Espruino it is possible to use [Flash module](https://www.espruino.com/Reference#Flash). To write to bootloader location some Espruino build needs to enable unsafe flag. Here is code to erase bootloader and MBR settings. Beware that if you still have DFU bootlodaer enabled and reboot, this will stay in DFU mode and you need to reflash Espruino as bootloader settings page contains 'valid app' flag that this will clear. However if you are updating between single and dual bank bootloaders this may be good idea to do as last step to be sure there are no leftovers from previous bootloader.
-```
-E.setFlags({unsafeFlash:1})
-var f=require("Flash")
-f.erasePage(0x7f000)
-f.erasePage(0x7e000)
-```
-
-To load bootloader binary to flash one easy way is to paste it via clipboard. First paste methods for flash writing and verification like this:
+For writing to flash memory in Espruino it is possible to use [Flash module](https://www.espruino.com/Reference#Flash). To write to bootloader location some Espruino builds needs to enable unsafe flag. To load bootloader binary to flash one easy way is to paste it via clipboard. First paste methods for flash writing and verification like this:
 
 ```
+E.setFlags({unsafeFlash:1});
 var fl=require("Flash");
 var ladd=0;var lpg=0;var nadd=0;// last address, last page addr, next addr
 var flash=function(a,d){
@@ -115,3 +109,12 @@ a=$((0x7a000));for i in `base64 -w96  boot-7a000.bin` ; do echo "f(${a},atob('$i
 Output for working generic single bank SDK11 bootloader for address 0x7a000 compiled from https://github.com/fanoush/nrf52-legacy-bootloader is [here](https://gist.github.com/fanoush/98adf1626b883677bfcf6f62e20d78e5). This one is suitable e.g. for iBAND smartwatches like F07, F10 or DK08.
 
 After copying and pasting to Espruino IDE left side console via ctrl+v you should see lines of F-OK lines. To verify it is really flashed correctly you may set `f` method to `verify`  instead of flashing via `f=verify`  and then paste same bootloader code again. You should see lines of V-OK.
+
+Here is also code to erase bootloader and MBR settings. Beware that if you still or already have DFU bootloader enabled and you will reboot, this will stay in DFU mode and you will need to reflash Espruino as bootloader settings page contains 'valid app' flag that this will clear. However if you are updating between single and dual bank bootloaders this may be good idea to do as last step to be sure there are no leftovers from previous bootloader.
+```
+E.setFlags({unsafeFlash:1});
+var f=require("Flash");
+f.erasePage(0x7f000);
+f.erasePage(0x7e000);
+E.reboot();
+```
