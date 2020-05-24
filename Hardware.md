@@ -11,6 +11,41 @@ This is tl;dr summary of findings below, you don't need to read the rest.
 
 After taking DS-D6 apart I searched for unused pins and found some of them, see photo [here](https://github.com/fanoush/ds-d6/blob/master/photos/extra-pins.png). The area with pins 17,18,19,20 look like unpopulated SPI flash memory. Pins 09 and 10 are NFC pins and I noticed there is some leakage between them. When one of them is left floating an the other one has pull up or down, the other one follows. This is documented [here](https://infocenter.nordicsemi.com/topic/com.nordic.infocenter.nrf52832.ps.v1.1/nfc.html?cp=4_2_0_41_1#concept_fq1_1bk_1s) - "_The pins dedicated to the NFC antenna function will have some limitation when the pins are configured for normal GPIO operation. The pin capacitance will be higher on those, and some increased leakage current between the two pins is to be expected if they are used in GPIO mode, and are driven to different logical values._"
 
+
+
+| Pin No.  | Description |
+| ------------- | ------------- |
+| 02 | analog input, charging voltage  |
+| 03 | analog input, battery voltage  |
+| 04 |OLED Reset |
+| 05 | OLED SPI clock |
+| 06 | OLED MOSI |
+| 07 | HR sensor I2C clock- scl |
+| 08 | HR I2C data - sda |
+| 09 | NFC pin, unused, floating, [available on board](https://github.com/fanoush/ds-d6/blob/master/photos/extra-pins.png)  |
+| 10 | NFC pin, unused, floating, available on board  |
+| 11 | unknown, stays down even with input_pullup |
+| 12 | unknown, stays down even with input_pullup |
+| 13 | KX023 I2C clock - scl |
+| 14 | KX023 I2C data - sda |
+| 15 | KX023 interrupt pin |
+| 16 | unknown, with no pull goes up, input_pulldown goes down| 	
+| 17 | with no pull goes slowly up, input_pulldown goes down, available on board, unpopulated chip |
+| 18 | with no pull goes slowly up, input_pulldown goes down, available on board, unpopulated chip |
+| 19 | with no pull goes up, input_pulldown goes down, available on board, unpopulated chip |
+| 20 | with no pull goes down,  available on board, unpopulated chip |
+| 21 | NRF52832 RESET, under OLED, can be configured as normal GPIO |
+| 22 | USB connector, configured as serial RX, [see photo](https://raw.githubusercontent.com/fanoush/ds-d6/master/photos/espruino-serial.jpg) |
+| 23 | USB connector, configured as serial TX |
+| 24 | unknown, with no pull goes down |
+| 25 | motor |
+| 26 | HR sensor enable |
+| 27 | unknown, left floating (input_pullup/down changes, with no pull keeps previous state) |
+| 28 | OLED DC - data/command |
+| 29 | OLED CS - chip select |
+| 30 | touch button, active low |
+| 31 | unknown, with no pull goes down |
+
 ### Firmware source code strings
 
 ```
