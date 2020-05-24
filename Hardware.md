@@ -9,6 +9,8 @@ This is tl;dr summary of findings below, you don't need to read the rest.
 - charging power detect - pin 2 as digital or as analog USB power voltage reference (when charging with 5V remember vmul=5/analogRead(D2))
 - pin 3 - battery voltage analog (vmul*analogRead(D3))
 
+After taking DS-D6 apart I searched for unused pins and found some of them, see photo [here](https://github.com/fanoush/ds-d6/blob/master/photos/extra-pins.png). The area with pins 17,18,19,20 look like unpopulated SPI flash memory. Pins 09 and 10 are NFC pins and I noticed there is some leakage between them. When one of them is left floating an the other one has pull up or down, the other one follows. This is documented [here](https://infocenter.nordicsemi.com/topic/com.nordic.infocenter.nrf52832.ps.v1.1/nfc.html?cp=4_2_0_41_1#concept_fq1_1bk_1s) - "_The pins dedicated to the NFC antenna function will have some limitation when the pins are configured for normal GPIO operation. The pin capacitance will be higher on those, and some increased leakage current between the two pins is to be expected if they are used in GPIO mode, and are driven to different logical values._"
+
 ### Firmware source code strings
 
 ```
