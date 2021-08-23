@@ -3,7 +3,7 @@ This is tl;dr summary of findings below, you don't need to read the rest.
 - 128x32 SSD1306 OLED - SPI2 SCK 5 MOSI 6 RST 4 DC 28 CS 29, has 128x64 memory so needs 0xDA, 0x12 init unlike other 128x32 ones
 - PAH8001 HR sensor - TWI0 SCL 7 SDA 8 speed 400kbps, I2C address 0x6b, enable pin 26, i2c bus read hangs if not enabled
 - KX023 accelerometer - TWI1 scl 13 sda 14 speed 400kbps, I2C adress 0x1f (whoami register says 0x15 [=KX023](http://kionixfs.kionix.com/en/document/TN014%20KX022%2C%20KX023%20Accelerometer%20Power-On%20Procedure.pdf)), INT1 goes to pin 15
-- USB plug data pins 22,23 - configured in DFU bootloader as UART RX(22) TX(23) baud rate 38400
+- USB plug data pins 22,23 - configured in DFU bootloader as UART RX(23) TX(22) baud rate 38400
 - motor - pin 25
 - touch button - pin 30, goes low when touched
 - charging power detect - pin 2 as digital or as analog USB power voltage reference (when charging with 5V remember vmul=5/analogRead(D2))
@@ -35,8 +35,8 @@ After taking DS-D6 apart I searched for unused pins and found some of them, see 
 | 19 | with no pull goes up, input_pulldown goes down, available on board, unpopulated (MISO of GT24L24A2Y?) |
 | 20 | with no pull goes down,  available on board, unpopulated (MOSI of GT24L24A2Y?) |
 | 21 | NRF52832 RESET, under OLED, can be configured as normal GPIO |
-| 22 | USB connector, configured as serial RX, [see photo](https://raw.githubusercontent.com/fanoush/ds-d6/master/photos/espruino-serial.jpg) |
-| 23 | USB connector, configured as serial TX |
+| 22 | USB connector, configured as serial TX, [see photo](https://raw.githubusercontent.com/fanoush/ds-d6/master/photos/espruino-serial.jpg) |
+| 23 | USB connector, configured as serial RX |
 | 24 | unknown, with no pull goes down |
 | 25 | motor |
 | 26 | HR sensor enable |
@@ -88,8 +88,8 @@ UART https://infocenter.nordicsemi.com/topic/com.nordic.infocenter.nrf52832.ps.v
 0x40002510:	0xffffffff	0x00000016	0x00000000	0x00000000
 0x40002524:	0x009d5000
 
-rx 0x16 22
-tx 0x17 23
+rx 0x16 23
+tx 0x17 22
 no parity
 baudrate 38400
 ```
